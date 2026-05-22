@@ -2,6 +2,7 @@
 
 namespace DFT\SilverStripe\FrontendMultiSelectField;
 
+use Override;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\ListboxField;
 use SilverStripe\View\Requirements;
@@ -55,6 +56,7 @@ class FrontendMultiSelectField extends ListboxField
         parent::__construct($name, $title, $source, $value);
     }
 
+    #[Override]
     public function Field($properties = [])
     {
         $add_extra = Config::inst()->get(
@@ -70,6 +72,7 @@ class FrontendMultiSelectField extends ListboxField
         return parent::Field($properties);
     }
 
+    #[Override]
     public function getAttributes()
     {
         $limit = $this->getLimit();
